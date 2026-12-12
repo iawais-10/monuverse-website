@@ -5,8 +5,11 @@
   "targets": {
     "monuverse-fyp": {
       "hosting": {
-        "marketing": ["monuverse-site"]
+        "marketing": [
+          "monuverse-site"
+        ]
       }
     }
-  }
+  },
+  "etags": {}
 }
