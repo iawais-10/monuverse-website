@@ -253,7 +253,8 @@ def video_block():
     todo_cls = "" if has_video else " is-todo"
     badge = "" if has_video else '<span class="video__todo">TODO: Demo video · assets/video/monuverse-demo.mp4</span>'
     note = "" if has_video else "<!-- TODO: add assets/video/monuverse-demo.mp4 (and assets/video/poster.jpg), then rebuild -->"
-    return (f'{note}<div class="video{todo_cls} reveal" data-video="assets/video/monuverse-demo.mp4" data-poster="{poster}" data-label="Monuverse demo video">'
+    caps = ' data-captions="assets/video/monuverse-demo.vtt"' if (ROOT / "assets/video/monuverse-demo.vtt").exists() else ""
+    return (f'{note}<div class="video{todo_cls} reveal" data-video="assets/video/monuverse-demo.mp4" data-poster="{poster}"{caps} data-label="Monuverse demo video">'
             f'<img class="video__poster" src="{poster}" width="1280" height="720" alt="" loading="lazy">'
             f'<button class="video__play" type="button" aria-label="Play the Monuverse demo video"><span>{{{{ic:play}}}}</span></button>{badge}</div>')
 

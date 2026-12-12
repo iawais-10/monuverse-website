@@ -153,6 +153,12 @@
       v.poster = box.dataset.poster || '';
       v.controls = true; v.playsInline = true; v.preload = 'auto';
       v.setAttribute('aria-label', box.dataset.label || 'Monuverse demo video');
+      if (box.dataset.captions) {
+        const tr = document.createElement('track');
+        tr.kind = 'captions'; tr.srclang = 'en'; tr.label = 'English';
+        tr.src = box.dataset.captions;
+        v.append(tr);
+      }
       box.replaceChildren(v);
       v.addEventListener('error', () => {
         const msg = document.createElement('p');
