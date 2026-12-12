@@ -1,0 +1,43 @@
+<!--{"title":"Team · Monuverse Final Year Project, The University of Lahore","desc":"Meet the Monuverse team, Muhammad Awais Shahid and Fizza Irfan. BS Software Engineering Final Year Project, The University of Lahore, 2026.","active":"team"}-->
+<main id="main">
+  <section class="page-hero on-navy">
+    <div class="page-hero__bg" aria-hidden="true"><img src="assets/monuments/noor_mahal.webp" width="900" height="676" alt="" fetchpriority="high"></div>
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{{L:home}}">Home</a><span aria-hidden="true">/</span><span aria-current="page">Team</span></nav>
+      <span class="eyebrow">Team</span>
+      <h1>The people behind Monuverse</h1>
+      <p class="lead">A two-person team building a heritage guide for Pakistan as our Final Year Project.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="team-h">
+    <div class="container">
+      <h2 id="team-h" class="sr-only">Team members</h2>
+      <ul class="grid grid-2">
+        {{TEAM_CARDS}}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="uni-h">
+    <div class="container"><div class="grid grid-2">
+      <div class="card reveal">
+        <span class="icon-badge icon-badge--lg">{{ic:cap}}</span>
+        <h2 id="uni-h" class="h3">The University of Lahore</h2>
+        <dl class="spec">
+          <div><dt>Department</dt><dd>Department of Software Engineering</dd></div>
+          <div><dt>Degree</dt><dd>BS Software Engineering (BSSE)</dd></div>
+          <div><dt>Project</dt><dd>Final Year Project, 2026</dd></div>
+          <div><dt>Title</dt><dd>Smart Monument Recognition &amp; Personalized AI Guide App</dd></div>
+        </dl>
+      </div>
+      <div class="card reveal" style="--d:1">
+        <span class="icon-badge icon-badge--lg">{{ic:code}}</span>
+        <h2 class="h3">Project repository</h2>
+        <p class="muted">The source code for the app, the server and the model is kept in a private GitHub repository.</p>
+        {{REPO_BUTTON}}
+        <p class="label" style="margin-top:16px">Want to try it? <a href="{{L:download}}">Download the APK</a> or <a href="{{WEBAPP}}" rel="noopener">open the web app</a>.</p>
+      </div>
+    </div></div>
+  </section>
+</main>

@@ -1,0 +1,12 @@
+{
+  "projects": {
+    "default": "monuverse-fyp"
+  },
+  "targets": {
+    "monuverse-fyp": {
+      "hosting": {
+        "marketing": ["monuverse-site"]
+      }
+    }
+  }
+}

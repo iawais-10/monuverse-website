@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Monuverse works · From camera to talking guide</title>
+  <meta name="description" content="The Monuverse user journey in 5 steps, the AWS architecture (CloudFront, Flask on EC2, Cognito, DynamoDB, Polly, Bedrock), the EfficientNet-B3 model and how the guide lip-syncs.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://monuverse-site.web.app/how-it-works">
+  <meta name="theme-color" content="#F6F8FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#001027" media="(prefers-color-scheme: dark)">
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Monuverse">
+  <meta property="og:title" content="How Monuverse works · From camera to talking guide">
+  <meta property="og:description" content="The Monuverse user journey in 5 steps, the AWS architecture (CloudFront, Flask on EC2, Cognito, DynamoDB, Polly, Bedrock), the EfficientNet-B3 model and how the guide lip-syncs.">
+  <meta property="og:url" content="https://monuverse-site.web.app/how-it-works">
+  <meta property="og:image" content="https://monuverse-site.web.app/assets/branding/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Monuverse logo beside a photo of Badshahi Mosque, with the tagline Point. Identify. Explore.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How Monuverse works · From camera to talking guide">
+  <meta name="twitter:description" content="The Monuverse user journey in 5 steps, the AWS architecture (CloudFront, Flask on EC2, Cognito, DynamoDB, Polly, Bedrock), the EfficientNet-B3 model and how the guide lip-syncs.">
+  <meta name="twitter:image" content="https://monuverse-site.web.app/assets/branding/og-image.jpg">
+  <!-- Icons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/branding/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/branding/app_icon-96.png">
+  <link rel="apple-touch-icon" href="/assets/branding/apple-touch-icon.png">
+  <!-- Apply the saved theme before paint (no flash) -->
+  <script>try{var t=localStorage.getItem('mv-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css?v=090ebe8b">
+
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <img src="/assets/branding/app_icon-96.png" width="38" height="38" alt="">
+      <span>Monuverse</span>
+    </a>
+    <nav id="primary-nav" class="primary-nav" aria-label="Main">
+      <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/features">Features</a></li>
+          <li><a href="/how-it-works" aria-current="page">How It Works</a></li>
+          <li><a href="/who-its-for">Who It's For</a></li>
+          <li><a href="/team">Team</a></li>
+          <li><a href="/download">Download</a></li>
+      </ul>
+      <a class="btn btn--primary btn--block nav-cta" href="/download"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Download APK</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="i i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="i i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <a class="btn btn--primary btn--sm" href="/download"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Download APK</a>
+      <button class="icon-btn nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu"><svg class="i i-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="i i-x" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero on-navy">
+    <div class="page-hero__bg" aria-hidden="true"><img src="/assets/monuments/minar_e_pakistan.webp" width="674" height="900" alt="" fetchpriority="high"></div>
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">How It Works</span></nav>
+      <span class="eyebrow">How it works</span>
+      <h1>From camera to talking guide</h1>
+      <p class="lead">What you do in the app, and what happens behind the scenes on our cloud server.</p>
+    </div>
+  </section>
+
+  <!-- Journey -->
+  <section class="section" aria-labelledby="journey-h">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">User journey</span>
+        <h2 id="journey-h">Five steps at the monument</h2>
+      </div>
+      <ol class="journey">
+        <li class="journey__step reveal" style="--d:0">
+          <div class="journey__art"><span class="journey__icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></span><span class="journey__mini">Email or Google</span></div>
+          <span class="step__num">1</span><h3>Open and sign in</h3><p>Create an account with email and a verification code, or sign in with Google.</p>
+        </li>
+        <li class="journey__step reveal" style="--d:1">
+          <div class="journey__art"><span class="journey__icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span><span class="journey__mini">Scanned every 2 s</span></div>
+          <span class="step__num">2</span><h3>Point the camera</h3><p>Open the scanner and aim at the monument. The app checks the camera view every 2 seconds.</p>
+        </li>
+        <li class="journey__step reveal" style="--d:2">
+          <div class="journey__art"><span class="journey__icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.94 12.34a1 1 0 0 0 0-.68 7.5 7.5 0 0 0-13.88 0 1 1 0 0 0 0 .68 7.5 7.5 0 0 0 13.88 0"/></svg></span><span class="journey__mini">Confidence score</span></div>
+          <span class="step__num">3</span><h3>AI recognises it</h3><p>Our model identifies the monument, shows a confidence score and opens its page.</p>
+        </li>
+        <li class="journey__step reveal" style="--d:3">
+          <div class="journey__art"><span class="journey__icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5Z"/><path d="M16 9a5 5 0 0 1 0 6M19.4 18.4a9 9 0 0 0 0-12.7"/></svg></span><span class="journey__mini">Narrated aloud</span></div>
+          <span class="step__num">4</span><h3>The guide tells the story</h3><p>The animated guide narrates the monument's history, lip-synced to the voice.</p>
+        </li>
+        <li class="journey__step reveal" style="--d:4">
+          <div class="journey__art"><span class="journey__icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span class="journey__mini">Ask · Quiz · Save</span></div>
+          <span class="step__num">5</span><h3>Ask, quiz, save</h3><p>Ask the chatbot questions, take the 3-question quiz and bookmark the monument.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Architecture -->
+  <section class="section section--alt" aria-labelledby="arch-h">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Architecture</span>
+        <h2 id="arch-h">What happens behind the scenes</h2>
+        <p class="lead">The Flutter app talks to our Python Flask server on AWS through CloudFront over HTTPS. The server runs the model and calls the AWS services for the chatbot, voices and visit history.</p>
+      </div>
+      <figure class="arch card reveal">
+        <svg class="arch-svg arch-svg--wide" viewBox="0 0 1000 590" role="img" aria-labelledby="arch-t arch-d"><title id="arch-t">Monuverse system architecture</title><desc id="arch-d">The Flutter app signs in with AWS Cognito and sends HTTPS requests through Amazon CloudFront to a Flask server on Amazon EC2. The server has four endpoints: /predict runs the EfficientNet-B3 model, /chat calls Amazon Bedrock with Claude Haiku 4.5, /audio calls Amazon Polly for voices with timing marks, and /visits reads and writes Amazon DynamoDB. The app plays the audio through the guide character: a Unity 3D character on Android and a 2D portrait on the web.</desc><defs><marker id="ah-w" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="ah"/></marker></defs><g class="an an--soft"><rect x="20" y="30" width="240" height="84" rx="14"/><text class="t1" x="140.0" y="68.0">Guide character</text><text class="t2" x="140.0" y="87.0">Unity 3D (Android) · 2D (web)</text></g><g class="an an--accent"><rect x="380" y="30" width="240" height="84" rx="14"/><text class="t1" x="500.0" y="68.0">Flutter app</text><text class="t2" x="500.0" y="87.0">Android and web</text></g><g class="an an--aws"><rect x="740" y="30" width="240" height="84" rx="14"/><text class="t1" x="860.0" y="68.0">AWS Cognito</text><text class="t2" x="860.0" y="87.0">Accounts</text></g><line class="aa" x1="378" y1="72" x2="264" y2="72" marker-end="url(#ah-w)"/><text class="al" x="321" y="62" text-anchor="middle">audio + timing marks</text><line class="aa" x1="622" y1="72" x2="736" y2="72" marker-end="url(#ah-w)"/><text class="al" x="679" y="62" text-anchor="middle">sign up / sign in</text><line class="aa" x1="500" y1="116" x2="500" y2="176" marker-end="url(#ah-w)"/><text class="al" x="512" y="150" text-anchor="start">HTTPS requests</text><g class="an an--aws"><rect x="380" y="180" width="240" height="64" rx="14"/><text class="t1" x="500.0" y="208.0">Amazon CloudFront</text><text class="t2" x="500.0" y="227.0">HTTPS</text></g><line class="aa" x1="500" y1="246" x2="500" y2="300" marker-end="url(#ah-w)"/><text class="al" x="512" y="277" text-anchor="start">forwards to origin</text><g class="an an--server"><rect x="60" y="304" width="880" height="122" rx="18"/><text class="t1" x="500" y="336">Flask server on Amazon EC2</text></g><g class="ac"><rect x="85" y="360" width="200" height="40" rx="20.0"/><text x="185.0" y="385.0">/predict</text></g><g class="ac"><rect x="295" y="360" width="200" height="40" rx="20.0"/><text x="395.0" y="385.0">/chat</text></g><g class="ac"><rect x="505" y="360" width="200" height="40" rx="20.0"/><text x="605.0" y="385.0">/audio</text></g><g class="ac"><rect x="715" y="360" width="200" height="40" rx="20.0"/><text x="815.0" y="385.0">/visits</text></g><line class="aa" x1="185" y1="402" x2="185" y2="486" marker-end="url(#ah-w)"/><text class="al" x="195" y="450" text-anchor="start">classify photo</text><g class="an an--soft"><rect x="85" y="490" width="200" height="80" rx="14"/><text class="t1" x="185.0" y="526.0">EfficientNet-B3</text><text class="t2" x="185.0" y="545.0">PyTorch model on the server</text></g><line class="aa" x1="395" y1="402" x2="395" y2="486" marker-end="url(#ah-w)"/><text class="al" x="405" y="450" text-anchor="start">question + facts</text><g class="an an--aws"><rect x="295" y="490" width="200" height="80" rx="14"/><text class="t1" x="395.0" y="526.0">Amazon Bedrock</text><text class="t2" x="395.0" y="545.0">Claude Haiku 4.5 (chatbot)</text></g><line class="aa" x1="605" y1="402" x2="605" y2="486" marker-end="url(#ah-w)"/><text class="al" x="615" y="450" text-anchor="start">text to speech</text><g class="an an--aws"><rect x="505" y="490" width="200" height="80" rx="14"/><text class="t1" x="605.0" y="526.0">Amazon Polly</text><text class="t2" x="605.0" y="545.0">Voices + lip-sync timing</text></g><line class="aa" x1="815" y1="402" x2="815" y2="486" marker-end="url(#ah-w)"/><text class="al" x="825" y="450" text-anchor="start">read / write</text><g class="an an--aws"><rect x="715" y="490" width="200" height="80" rx="14"/><text class="t1" x="815.0" y="526.0">Amazon DynamoDB</text><text class="t2" x="815.0" y="545.0">Visit history</text></g></svg><svg class="arch-svg arch-svg--tall" viewBox="0 0 360 792" role="img" aria-labelledby="arch-tt arch-td"><title id="arch-tt">Monuverse system architecture</title><desc id="arch-td">Same diagram, stacked for small screens: app, Cognito and guide; CloudFront; Flask server on EC2 with /predict, /chat, /audio and /visits connected to the EfficientNet-B3 model, Amazon Bedrock, Amazon Polly and DynamoDB.</desc><defs><marker id="ah-t" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="ah"/></marker></defs><g class="an an--soft"><rect x="8" y="16" width="164" height="72" rx="14"/><text class="t1" x="90.0" y="48.0">Guide character</text><text class="t2" x="90.0" y="67.0">Unity 3D · 2D web</text></g><g class="an an--aws"><rect x="188" y="16" width="164" height="72" rx="14"/><text class="t1" x="270.0" y="48.0">AWS Cognito</text><text class="t2" x="270.0" y="67.0">Accounts</text></g><g class="an an--accent"><rect x="70" y="146" width="220" height="72" rx="14"/><text class="t1" x="180.0" y="178.0">Flutter app</text><text class="t2" x="180.0" y="197.0">Android and web</text></g><line class="aa" x1="130" y1="144" x2="96" y2="92" marker-end="url(#ah-t)"/><text class="al" x="18" y="124" text-anchor="start">audio + timing</text><line class="aa" x1="230" y1="144" x2="264" y2="92" marker-end="url(#ah-t)"/><text class="al" x="342" y="124" text-anchor="end">sign in</text><line class="aa" x1="180" y1="220" x2="180" y2="270" marker-end="url(#ah-t)"/><text class="al" x="192" y="250" text-anchor="start">HTTPS requests</text><g class="an an--aws"><rect x="70" y="274" width="220" height="60" rx="14"/><text class="t1" x="180.0" y="300.0">Amazon CloudFront</text><text class="t2" x="180.0" y="319.0">HTTPS</text></g><line class="aa" x1="180" y1="336" x2="180" y2="380" marker-end="url(#ah-t)"/><text class="al" x="192" y="362" text-anchor="start">forwards to origin</text><g class="an an--server"><rect x="6" y="384" width="348" height="396" rx="18"/><text class="t1" x="180" y="414">Flask server on Amazon EC2</text></g><g class="ac"><rect x="18" y="448" width="104" height="40" rx="20.0"/><text x="70.0" y="473.0">/predict</text></g><line class="aa" x1="124" y1="468" x2="160" y2="468" marker-end="url(#ah-t)"/><g class="an an--soft"><rect x="164" y="436" width="178" height="64" rx="14"/><text class="t1" x="253.0" y="464.0">EfficientNet-B3</text><text class="t2" x="253.0" y="483.0">PyTorch model</text></g><g class="ac"><rect x="18" y="532" width="104" height="40" rx="20.0"/><text x="70.0" y="557.0">/chat</text></g><line class="aa" x1="124" y1="552" x2="160" y2="552" marker-end="url(#ah-t)"/><g class="an an--aws"><rect x="164" y="520" width="178" height="64" rx="14"/><text class="t1" x="253.0" y="548.0">Amazon Bedrock</text><text class="t2" x="253.0" y="567.0">Claude Haiku 4.5</text></g><g class="ac"><rect x="18" y="616" width="104" height="40" rx="20.0"/><text x="70.0" y="641.0">/audio</text></g><line class="aa" x1="124" y1="636" x2="160" y2="636" marker-end="url(#ah-t)"/><g class="an an--aws"><rect x="164" y="604" width="178" height="64" rx="14"/><text class="t1" x="253.0" y="632.0">Amazon Polly</text><text class="t2" x="253.0" y="651.0">Voices + timing</text></g><g class="ac"><rect x="18" y="700" width="104" height="40" rx="20.0"/><text x="70.0" y="725.0">/visits</text></g><line class="aa" x1="124" y1="720" x2="160" y2="720" marker-end="url(#ah-t)"/><g class="an an--aws"><rect x="164" y="688" width="178" height="64" rx="14"/><text class="t1" x="253.0" y="716.0">DynamoDB</text><text class="t2" x="253.0" y="735.0">Visit history</text></g></svg>
+        <figcaption class="label">Scanning, chat and voice all go through the server, so they need an internet connection. Offline Packs are read from the phone.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Model + voice -->
+  <section class="section" aria-labelledby="deep-h">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Under the hood</span>
+        <h2 id="deep-h">The model and the voice</h2>
+      </div>
+      <div class="grid grid-2">
+        <article class="card reveal" aria-labelledby="model-h">
+          <span class="icon-badge icon-badge--lg"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg></span>
+          <h3 id="model-h">The AI model</h3>
+          <p class="muted">A PyTorch image classifier trained by the team with transfer learning.</p>
+          <dl class="spec">
+            <div><dt>Architecture</dt><dd>EfficientNet-B3, transfer learning</dd></div>
+            <div><dt>Classes</dt><dd>15 monuments + a “not a monument” class</dd></div>
+            <div><dt>Input size</dt><dd>224 × 224 pixels</dd></div>
+            <div><dt>Confidence threshold</dt><dd>70%</dd></div>
+            <div><dt>Runs on</dt><dd>Flask server on AWS EC2 (<code>/predict</code>)</dd></div>
+          </dl>
+          <div class="meter" aria-hidden="true"><span class="meter__bar"><i style="width:70%"></i></span><span class="label">70% threshold before a monument is confirmed</span></div>
+        </article>
+        <article class="card reveal" style="--d:1" aria-labelledby="talk-h">
+          <span class="icon-badge icon-badge--lg"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3"/></svg></span>
+          <h3 id="talk-h">How the guide talks</h3>
+          <p class="muted">The server asks Amazon Polly to speak the guide's text. Polly returns the audio plus timing marks that say when each mouth shape happens. The character's mouth follows those marks while the audio plays, so the lips stay in time with the words. The guide also blinks.</p>
+          <div class="lipsync" aria-hidden="true">
+            <div class="lipsync__wave"><i style="height:48%"></i><i style="height:56%"></i><i style="height:31%"></i><i style="height:68%"></i><i style="height:79%"></i><i style="height:37%"></i><i style="height:29%"></i><i style="height:26%"></i><i style="height:20%"></i><i style="height:69%"></i><i style="height:88%"></i><i style="height:55%"></i><i style="height:25%"></i><i style="height:46%"></i><i style="height:84%"></i><i style="height:86%"></i><i style="height:64%"></i><i style="height:53%"></i><i style="height:40%"></i><i style="height:31%"></i><i style="height:51%"></i><i style="height:45%"></i><i style="height:21%"></i><i style="height:100%"></i><i style="height:51%"></i><i style="height:52%"></i><i style="height:42%"></i><i style="height:39%"></i><i style="height:57%"></i><i style="height:55%"></i><i style="height:98%"></i><i style="height:65%"></i><i style="height:29%"></i><i style="height:95%"></i><i style="height:61%"></i><i style="height:67%"></i><i style="height:82%"></i><i style="height:49%"></i><i style="height:40%"></i><i style="height:49%"></i><i style="height:78%"></i><i style="height:53%"></i><i style="height:29%"></i><i style="height:88%"></i><i style="height:56%"></i><i style="height:18%"></i><i style="height:55%"></i><i style="height:91%"></i></div>
+            <div class="lipsync__marks"><span style="left:6%">A</span><span style="left:20%">E</span><span style="left:33%">O</span><span style="left:49%">M</span><span style="left:63%">A</span><span style="left:79%">U</span><span style="left:92%">E</span></div>
+            <p class="label">Audio waveform with timing marks (illustration)</p>
+          </div>
+          <ul class="check-list small">
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Android: 3D character in Unity 6, modelled in Blender</span></li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Web: 2D animated portrait</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech stack -->
+  <section class="section section--alt" aria-labelledby="stack-h">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Tech stack</span>
+        <h2 id="stack-h">Built with</h2>
+      </div>
+      <!-- Optional: drop official logo SVGs into assets/tech/ and add an <img> to each tile -->
+      <ul class="stack-grid">
+        <li class="reveal" style="--d:0"><span class="mono">Fl</span><b>Flutter</b><small>Android and web app</small></li>
+        <li class="reveal" style="--d:1"><span class="mono">Da</span><b>Dart</b><small>App language</small></li>
+        <li class="reveal" style="--d:2"><span class="mono">Py</span><b>Python</b><small>Server and model</small></li>
+        <li class="reveal" style="--d:3"><span class="mono">Fk</span><b>Flask</b><small>API server</small></li>
+        <li class="reveal" style="--d:4"><span class="mono">Pt</span><b>PyTorch</b><small>EfficientNet-B3</small></li>
+        <li class="reveal" style="--d:0"><span class="mono">Aw</span><b>AWS</b><small>EC2, CloudFront, Cognito, DynamoDB, Polly, Bedrock</small></li>
+        <li class="reveal" style="--d:1"><span class="mono">Un</span><b>Unity</b><small>Unity 6, 3D guide</small></li>
+        <li class="reveal" style="--d:2"><span class="mono">Bl</span><b>Blender</b><small>Custom character</small></li>
+        <li class="reveal" style="--d:3"><span class="mono">Fb</span><b>Firebase</b><small>Web app hosting</small></li>
+        <li class="reveal" style="--d:4"><span class="mono">OS</span><b>OpenStreetMap</b><small>Maps and directions</small></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/">
+          <img src="/assets/branding/app_icon-96.png" width="38" height="38" alt="" loading="lazy">
+          <span>Monuverse</span>
+        </a>
+        <p class="footer-tagline">Point. Identify. Explore.</p>
+        <p>Smart Monument Recognition &amp; Personalized AI Guide App for Pakistan's heritage sites.</p>
+        <a class="btn btn--cyan btn--sm" href="https://monuverse-fyp.web.app" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg> Try the web app</a>
+      </div>
+      <div>
+        <h2>Pages</h2>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/features">Features</a></li>
+            <li><a href="/how-it-works">How It Works</a></li>
+            <li><a href="/who-its-for">Who It's For</a></li>
+            <li><a href="/team">Team</a></li>
+            <li><a href="/download">Download</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li>BS Software Engineering FYP, The University of Lahore, 2026</li>
+          <li>Team: Muhammad Awais Shahid and Fizza Irfan</li>
+          <li><a href="https://monuverse-fyp.web.app" rel="noopener">Try the web app</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Credits</h2>
+        <ul>
+          <li>Map data © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a></li>
+          <!-- Photo credits come from photo_credits in content.py -->
+          
+          <li>Guide voices by Amazon Polly</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Monuverse · BS Software Engineering FYP, The University of Lahore, 2026</span>
+      <span>Muhammad Awais Shahid · Fizza Irfan</span>
+    </div>
+  </div>
+</footer>
+<script src="/js/main.js?v=99b352bf" defer></script>
+</body>
+</html>

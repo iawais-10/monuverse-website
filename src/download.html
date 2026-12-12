@@ -1,0 +1,92 @@
+<!--{"title":"Download Monuverse for Android (APK) · or try the web app","desc":"Download the free Monuverse Android app (APK, v1.0.0, Android 7.1+). Step-by-step install guide, permissions explained, QR code, FAQ and the web app for other devices.","active":"download"}-->
+<main id="main">
+  <section class="page-hero on-navy download-hero">
+    <div class="container download-hero__inner">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="{{L:home}}">Home</a><span aria-hidden="true">/</span><span aria-current="page">Download</span></nav>
+        <span class="eyebrow">Download</span>
+        <h1>Get Monuverse for Android</h1>
+        <p class="lead">Free. Installed from an APK file while the app isn't on the Play Store yet.</p>
+        {{APK_BUTTON}}
+        <ul class="apk-facts">
+          <li><span>Version</span><b>1.0.0</b></li>
+          <li><span>File size</span><b>~80 MB</b></li>
+          <li><span>Requires</span><b>Android 7.1+</b></li>
+          <li><span>Phones</span><b>64-bit (arm64)</b></li>
+        </ul>
+        <div class="checksum">
+          <span class="label">SHA-256 checksum</span>
+          {{SHA}}
+          <button class="btn btn--glass btn--sm" type="button" data-copy="#sha">Copy</button>
+        </div>
+      </div>
+      <div class="qr-card">
+        {{QR}}
+        <p><strong>On a computer?</strong> Scan with your Android phone to open this page.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="install-h">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Install guide</span>
+        <h2 id="install-h">Install in six steps</h2>
+        <p class="lead">Wording can differ a little between phone brands.</p>
+      </div>
+      <ol class="install">
+        <li class="card reveal" style="--d:0"><span class="install__art">{{ic:download}}</span><span class="step__num">1</span><h3>Download</h3><p class="muted">Tap “Download Monuverse APK” on your phone. If your browser asks, choose to keep the file.</p></li>
+        <li class="card reveal" style="--d:1"><span class="install__art">{{ic:file-check}}</span><span class="step__num">2</span><h3>Open the file</h3><p class="muted">Open the finished download from your notifications or your Downloads folder.</p></li>
+        <li class="card reveal" style="--d:2"><span class="install__art">{{ic:settings}}</span><span class="step__num">3</span><h3>Allow “Install unknown apps”</h3><p class="muted">Android asks for permission. Tap Settings and turn on “Allow from this source” for your browser, then go back.</p></li>
+        <li class="card reveal" style="--d:0"><span class="install__art">{{ic:phone}}</span><span class="step__num">4</span><h3>Install</h3><p class="muted">Tap Install and wait a moment. If Play Protect asks to scan the app, let it.</p></li>
+        <li class="card reveal" style="--d:1"><span class="install__art">{{ic:camera}}</span><span class="step__num">5</span><h3>Open and allow camera</h3><p class="muted">Open Monuverse and allow camera access so it can scan monuments.</p></li>
+        <li class="card reveal" style="--d:2"><span class="install__art">{{ic:user-plus}}</span><span class="step__num">6</span><h3>Sign up</h3><p class="muted">Create an account with email (you'll get a verification code) or sign in with Google.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="perm-h">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Permissions</span>
+        <h2 id="perm-h">What the app asks for, and why</h2>
+        <p class="lead">You can say no to any of these. Only the feature that needs it stops working.</p>
+      </div>
+      <ul class="grid grid-4">
+        <li class="card perm reveal" style="--d:0"><span class="icon-badge">{{ic:camera}}</span><h3>Camera</h3><p class="muted">To scan and recognise monuments.</p><span class="tag">Needed for scanning</span></li>
+        <li class="card perm reveal" style="--d:1"><span class="icon-badge">{{ic:mic}}</span><h3>Microphone</h3><p class="muted">To ask the chatbot questions by voice. You can type instead.</p><span class="tag">Optional</span></li>
+        <li class="card perm reveal" style="--d:2"><span class="icon-badge">{{ic:pin}}</span><h3>Location</h3><p class="muted">For Near You and the nearby map: your area's name and the closest monuments.</p><span class="tag">Optional</span></li>
+        <li class="card perm reveal" style="--d:3"><span class="icon-badge">{{ic:bell}}</span><h3>Notifications</h3><p class="muted">For visit reminders.</p><span class="tag">Optional</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tight band-navy on-navy" aria-labelledby="web-h">
+    <div class="container cta cta--slim">
+      <div>
+        <span class="eyebrow">Second option</span>
+        <h2 id="web-h">No Android phone? Try the web app</h2>
+        <p class="lead" style="margin:0">Open Monuverse in your browser on a computer, iPhone or tablet. The web version uses a 2D animated guide.</p>
+      </div>
+      <a class="btn btn--primary btn--lg" href="{{WEBAPP}}" rel="noopener">{{ic:globe}} Open monuverse-fyp.web.app</a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-h">
+    <div class="container faq-wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faq-h">Questions before you install</h2>
+      </div>
+      <div class="faq">
+        <details class="reveal"><summary>Is it free?{{ic:chevron-down}}</summary><div><p>Yes. Monuverse is a free university Final Year Project.</p></div></details>
+        <details class="reveal"><summary>Why is Android warning me?{{ic:chevron-down}}</summary><div><p>Android shows a warning for any app installed from a file instead of the Play Store, which is where Monuverse is for now. You need to allow “Install unknown apps” for your browser once. To check the file is the one we published, compare its SHA-256 checksum with the one at the top of this page.</p></div></details>
+        <details class="reveal"><summary>Does it work offline?{{ic:chevron-down}}</summary><div><p>Partly. With Offline Packs you can read every monument's history, facts and photos with no internet. Scanning, the chatbot and the voice guide need an internet connection, because recognition and voices run on our AWS server.</p></div></details>
+        <details class="reveal"><summary>Which monuments does it recognise?{{ic:chevron-down}}</summary><div><p>These 15:</p><ul class="faq-list">{{MONUMENT_LIST}}</ul></div></details>
+        <details class="reveal"><summary>Is my data safe?{{ic:chevron-down}}</summary><div><p>Accounts are managed by AWS Cognito, and the app talks to our server over HTTPS through Amazon CloudFront. Your visit history is stored in Amazon DynamoDB. Location is optional and is only used to show monuments near you. You can delete your account from inside the app at any time.</p>{{PRIVACY}}</div></details>
+        <details class="reveal"><summary>Is there an iPhone app?{{ic:chevron-down}}</summary><div><p>Not yet. iOS isn't available, but you can use the <a href="{{WEBAPP}}" rel="noopener">web app</a> in your iPhone's browser.</p></div></details>
+        <details class="reveal"><summary>Which languages does it support?{{ic:chevron-down}}</summary><div><p>English only for now. Urdu support is on our roadmap.</p></div></details>
+      </div>
+    </div>
+  </section>
+</main>

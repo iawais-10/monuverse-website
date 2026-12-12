@@ -1,0 +1,121 @@
+<!--{"title":"How Monuverse works · From camera to talking guide","desc":"The Monuverse user journey in 5 steps, the AWS architecture (CloudFront, Flask on EC2, Cognito, DynamoDB, Polly, Bedrock), the EfficientNet-B3 model and how the guide lip-syncs.","active":"how-it-works"}-->
+<main id="main">
+  <section class="page-hero on-navy">
+    <div class="page-hero__bg" aria-hidden="true"><img src="assets/monuments/minar_e_pakistan.webp" width="674" height="900" alt="" fetchpriority="high"></div>
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{{L:home}}">Home</a><span aria-hidden="true">/</span><span aria-current="page">How It Works</span></nav>
+      <span class="eyebrow">How it works</span>
+      <h1>From camera to talking guide</h1>
+      <p class="lead">What you do in the app, and what happens behind the scenes on our cloud server.</p>
+    </div>
+  </section>
+
+  <!-- Journey -->
+  <section class="section" aria-labelledby="journey-h">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">User journey</span>
+        <h2 id="journey-h">Five steps at the monument</h2>
+      </div>
+      <ol class="journey">
+        <li class="journey__step reveal" style="--d:0">
+          <div class="journey__art"><span class="journey__icon">{{ic:login}}</span><span class="journey__mini">Email or Google</span></div>
+          <span class="step__num">1</span><h3>Open and sign in</h3><p>Create an account with email and a verification code, or sign in with Google.</p>
+        </li>
+        <li class="journey__step reveal" style="--d:1">
+          <div class="journey__art"><span class="journey__icon">{{ic:camera}}</span><span class="journey__mini">Scanned every 2 s</span></div>
+          <span class="step__num">2</span><h3>Point the camera</h3><p>Open the scanner and aim at the monument. The app checks the camera view every 2 seconds.</p>
+        </li>
+        <li class="journey__step reveal" style="--d:2">
+          <div class="journey__art"><span class="journey__icon">{{ic:scan-eye}}</span><span class="journey__mini">Confidence score</span></div>
+          <span class="step__num">3</span><h3>AI recognises it</h3><p>Our model identifies the monument, shows a confidence score and opens its page.</p>
+        </li>
+        <li class="journey__step reveal" style="--d:3">
+          <div class="journey__art"><span class="journey__icon">{{ic:volume}}</span><span class="journey__mini">Narrated aloud</span></div>
+          <span class="step__num">4</span><h3>The guide tells the story</h3><p>The animated guide narrates the monument's history, lip-synced to the voice.</p>
+        </li>
+        <li class="journey__step reveal" style="--d:4">
+          <div class="journey__art"><span class="journey__icon">{{ic:message}}</span><span class="journey__mini">Ask · Quiz · Save</span></div>
+          <span class="step__num">5</span><h3>Ask, quiz, save</h3><p>Ask the chatbot questions, take the 3-question quiz and bookmark the monument.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Architecture -->
+  <section class="section section--alt" aria-labelledby="arch-h">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Architecture</span>
+        <h2 id="arch-h">What happens behind the scenes</h2>
+        <p class="lead">The Flutter app talks to our Python Flask server on AWS through CloudFront over HTTPS. The server runs the model and calls the AWS services for the chatbot, voices and visit history.</p>
+      </div>
+      <figure class="arch card reveal">
+        {{ARCH}}
+        <figcaption class="label">Scanning, chat and voice all go through the server, so they need an internet connection. Offline Packs are read from the phone.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Model + voice -->
+  <section class="section" aria-labelledby="deep-h">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Under the hood</span>
+        <h2 id="deep-h">The model and the voice</h2>
+      </div>
+      <div class="grid grid-2">
+        <article class="card reveal" aria-labelledby="model-h">
+          <span class="icon-badge icon-badge--lg">{{ic:cpu}}</span>
+          <h3 id="model-h">The AI model</h3>
+          <p class="muted">A PyTorch image classifier trained by the team with transfer learning.</p>
+          <dl class="spec">
+            <div><dt>Architecture</dt><dd>EfficientNet-B3, transfer learning</dd></div>
+            <div><dt>Classes</dt><dd>15 monuments + a “not a monument” class</dd></div>
+            <div><dt>Input size</dt><dd>224 × 224 pixels</dd></div>
+            <div><dt>Confidence threshold</dt><dd>70%</dd></div>
+            <div><dt>Runs on</dt><dd>Flask server on AWS EC2 (<code>/predict</code>)</dd></div>
+          </dl>
+          <div class="meter" aria-hidden="true"><span class="meter__bar"><i style="width:70%"></i></span><span class="label">70% threshold before a monument is confirmed</span></div>
+        </article>
+        <article class="card reveal" style="--d:1" aria-labelledby="talk-h">
+          <span class="icon-badge icon-badge--lg">{{ic:waveform}}</span>
+          <h3 id="talk-h">How the guide talks</h3>
+          <p class="muted">The server asks Amazon Polly to speak the guide's text. Polly returns the audio plus timing marks that say when each mouth shape happens. The character's mouth follows those marks while the audio plays, so the lips stay in time with the words. The guide also blinks.</p>
+          <div class="lipsync" aria-hidden="true">
+            <div class="lipsync__wave"><i style="height:48%"></i><i style="height:56%"></i><i style="height:31%"></i><i style="height:68%"></i><i style="height:79%"></i><i style="height:37%"></i><i style="height:29%"></i><i style="height:26%"></i><i style="height:20%"></i><i style="height:69%"></i><i style="height:88%"></i><i style="height:55%"></i><i style="height:25%"></i><i style="height:46%"></i><i style="height:84%"></i><i style="height:86%"></i><i style="height:64%"></i><i style="height:53%"></i><i style="height:40%"></i><i style="height:31%"></i><i style="height:51%"></i><i style="height:45%"></i><i style="height:21%"></i><i style="height:100%"></i><i style="height:51%"></i><i style="height:52%"></i><i style="height:42%"></i><i style="height:39%"></i><i style="height:57%"></i><i style="height:55%"></i><i style="height:98%"></i><i style="height:65%"></i><i style="height:29%"></i><i style="height:95%"></i><i style="height:61%"></i><i style="height:67%"></i><i style="height:82%"></i><i style="height:49%"></i><i style="height:40%"></i><i style="height:49%"></i><i style="height:78%"></i><i style="height:53%"></i><i style="height:29%"></i><i style="height:88%"></i><i style="height:56%"></i><i style="height:18%"></i><i style="height:55%"></i><i style="height:91%"></i></div>
+            <div class="lipsync__marks"><span style="left:6%">A</span><span style="left:20%">E</span><span style="left:33%">O</span><span style="left:49%">M</span><span style="left:63%">A</span><span style="left:79%">U</span><span style="left:92%">E</span></div>
+            <p class="label">Audio waveform with timing marks (illustration)</p>
+          </div>
+          <ul class="check-list small">
+            <li>{{ic:check-circle}}<span>Android: 3D character in Unity 6, modelled in Blender</span></li>
+            <li>{{ic:check-circle}}<span>Web: 2D animated portrait</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech stack -->
+  <section class="section section--alt" aria-labelledby="stack-h">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Tech stack</span>
+        <h2 id="stack-h">Built with</h2>
+      </div>
+      <!-- Optional: drop official logo SVGs into assets/tech/ and add an <img> to each tile -->
+      <ul class="stack-grid">
+        <li class="reveal" style="--d:0"><span class="mono">Fl</span><b>Flutter</b><small>Android and web app</small></li>
+        <li class="reveal" style="--d:1"><span class="mono">Da</span><b>Dart</b><small>App language</small></li>
+        <li class="reveal" style="--d:2"><span class="mono">Py</span><b>Python</b><small>Server and model</small></li>
+        <li class="reveal" style="--d:3"><span class="mono">Fk</span><b>Flask</b><small>API server</small></li>
+        <li class="reveal" style="--d:4"><span class="mono">Pt</span><b>PyTorch</b><small>EfficientNet-B3</small></li>
+        <li class="reveal" style="--d:0"><span class="mono">Aw</span><b>AWS</b><small>EC2, CloudFront, Cognito, DynamoDB, Polly, Bedrock</small></li>
+        <li class="reveal" style="--d:1"><span class="mono">Un</span><b>Unity</b><small>Unity 6, 3D guide</small></li>
+        <li class="reveal" style="--d:2"><span class="mono">Bl</span><b>Blender</b><small>Custom character</small></li>
+        <li class="reveal" style="--d:3"><span class="mono">Fb</span><b>Firebase</b><small>Web app hosting</small></li>
+        <li class="reveal" style="--d:4"><span class="mono">OS</span><b>OpenStreetMap</b><small>Maps and directions</small></li>
+      </ul>
+    </div>
+  </section>
+</main>

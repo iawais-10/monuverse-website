@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /design-direction
+Sitemap: https://monuverse-site.web.app/sitemap.xml
