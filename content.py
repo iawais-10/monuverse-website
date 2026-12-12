@@ -108,8 +108,8 @@ CONFIG = dict(
     webapp_url="https://monuverse-fyp.web.app",
 
     # Download page
-    apk_url=None,            # e.g. "https://github.com/OWNER/REPO/releases/download/v1.0.0/monuverse-1.0.0.apk"
-    apk_sha256=None,         # output of: sha256sum monuverse-1.0.0.apk
+    apk_url="https://github.com/iawais-10/monuverse-website/releases/download/v1.0.0/monuverse-1.0.0.apk",            # e.g. "https://github.com/OWNER/REPO/releases/download/v1.0.0/monuverse-1.0.0.apk"
+    apk_sha256="551a53995c007c4e6ad0387da720b8bf9121d0f5e58f6f79d61bc25b3d79c121",         # output of: sha256sum monuverse-1.0.0.apk
     privacy_url=None,        # optional: link to a privacy policy
 
     # Team page
